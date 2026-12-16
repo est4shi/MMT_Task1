@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAN chat</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- Shown while logged out -->
+<section id="login-screen">
+  <h1>LAN chat</h1>
+  <form id="login-form">
+    <p><label>Username<br><input id="user" autocomplete="username" required></label></p>
+    <p><label>Password<br><input id="pw" type="password" autocomplete="current-password" required></label></p>
+    <p>
+      <button type="submit">Log in</button>
+      <button type="button" id="register">Sign up</button>
+    </p>
+  </form>
+  <p id="login-msg" class="msg"></p>
+</section>
+
+<!-- Shown while logged in -->
+<section id="main-screen" hidden>
+  <p class="bar">
+    <span id="me"></span>
+    <span id="status"></span>
+    <button type="button" id="logout">Log out</button>
+  </p>
+
+  <h2>Online (<span id="count">0</span>)</h2>
+  <ul id="online"></ul>
+
+  <h2>Chat</h2>
+  <div id="messages"></div>
+  <form id="send-form">
+    To <select id="to"></select>
+    <input id="text" maxlength="4000" autocomplete="off" required>
+    <button type="submit">Send</button>
+  </form>
+
+  <h2>Files</h2>
+  <form id="file-form">
+    <input type="file" id="file" required>
+    to <select id="file-to" required></select>
+    <button type="submit">Send file</button>
+  </form>
+  <p id="file-msg" class="msg"></p>
+  <table>
+    <thead><tr><th>File</th><th>With</th><th>Progress</th><th>State</th><th></th></tr></thead>
+    <tbody id="transfers"></tbody>
+  </table>
+</section>
+
+<script src="/app.js"></script>
+</body>
+</html>

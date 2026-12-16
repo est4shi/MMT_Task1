@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+
+# Made on each machine at run time, never committed:
+# server state (account hashes), the test passwords for humans, received files.
+data/
+TEST_ACCOUNTS.txt
+downloads/
+# The pre-shared key (step 8): anyone holding it can read every login.
+shared.key
